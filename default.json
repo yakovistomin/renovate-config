@@ -1,10 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Yakov's shared Renovate preset",
-  "extends": ["config:best-practices"],
-  "ignorePresets": [":pinDevDependencies"],
+  "description": "Shared Renovate preset",
+  "extends": [
+    "config:best-practices"
+  ],
+  "ignorePresets": [
+    ":pinDevDependencies"
+  ],
   "timezone": "Asia/Makassar",
-  "schedule": ["before 10am on monday"],
+  "schedule": [
+    "before 10am on monday"
+  ],
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 10,
   "semanticCommits": "enabled",
@@ -14,22 +20,42 @@
   },
   "packageRules": [
     {
-      "matchManagers": ["pep621"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "python minor and patch"
     },
     {
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "github actions",
       "semanticCommitType": "ci"
     },
     {
-      "matchManagers": ["pre-commit"],
+      "matchManagers": [
+        "pre-commit"
+      ],
       "groupName": "pre-commit hooks"
     },
     {
-      "matchManagers": ["dockerfile", "docker-compose"],
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose"
+      ],
       "groupName": "docker images"
+    },
+    {
+      "description": "Our own copier templates: release dates are unknown from git tags, so don't wait for them",
+      "matchManagers": [
+        "copier"
+      ],
+      "minimumReleaseAge": null,
+      "semanticCommitType": "chore"
     }
   ]
 }
