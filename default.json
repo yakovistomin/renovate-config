@@ -21,7 +21,11 @@
   "hostRules": [
     {
       "matchHost": "https://github.com/yakovistomin/python-template",
-      "token": "{{ secrets.PYTHON_TEMPLATE_TOKEN }}"
+      "token": "{{ secrets.TEMPLATES_READ_TOKEN }}"
+    },
+    {
+      "matchHost": "https://github.com/yakovistomin/agent-kit",
+      "token": "{{ secrets.TEMPLATES_READ_TOKEN }}"
     }
   ],
   "packageRules": [
