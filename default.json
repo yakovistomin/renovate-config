@@ -18,6 +18,12 @@
   "pre-commit": {
     "enabled": true
   },
+  "hostRules": [
+    {
+      "matchHost": "https://github.com/yakovistomin/python-template",
+      "token": "{{ secrets.PYTHON_TEMPLATE_TOKEN }}"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": [
