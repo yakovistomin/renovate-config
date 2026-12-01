@@ -5,7 +5,8 @@
     "config:best-practices"
   ],
   "ignorePresets": [
-    ":pinDevDependencies"
+    ":pinDevDependencies",
+    ":semanticPrefixFixDepsChoreOthers"
   ],
   "timezone": "Asia/Makassar",
   "schedule": [
@@ -66,6 +67,26 @@
       ],
       "minimumReleaseAge": null,
       "semanticCommitType": "chore"
+    },
+    {
+      "description": "PostgreSQL major upgrades need a dump and restore of existing data: approve them on the dashboard",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "pre-commit-hooks is stable and rarely released",
+      "matchDepNames": [
+        "pre-commit/pre-commit-hooks"
+      ],
+      "abandonmentThreshold": "3 years"
     }
   ]
 }
