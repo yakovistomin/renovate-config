@@ -87,6 +87,13 @@
         "pre-commit/pre-commit-hooks"
       ],
       "abandonmentThreshold": "3 years"
+    },
+    {
+      "description": "argon2-cffi is stable and rarely released",
+      "matchDepNames": [
+        "argon2-cffi"
+      ],
+      "abandonmentThreshold": "3 years"
     }
   ]
 }
